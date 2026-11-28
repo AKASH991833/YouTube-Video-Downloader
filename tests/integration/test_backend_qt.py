@@ -60,7 +60,9 @@ def test_enqueue_numbering_folders_and_duplicates(be, tmp_path, qapp):
     assert files == ["001 - Song A.mp3", "002 - Song B.mp3", "003 - Song C.mp3"], files
     assert be.history.stats()["audio"] == 3
     again = json.loads(be.enqueue(json.dumps(params)))
-    assert again["added"] == 3  # earlier tasks are finished, so they are not blocked; files are not overwritten
+    assert again["added"] == 0 and len(again["blocked"]) == 3  # already downloaded: duplicates are blocked
+    again = json.loads(be.enqueue(json.dumps({**params, "allow_duplicates": True})))
+    assert again["added"] == 3  # explicit override; files are not overwritten
     pump(qapp, 1.5)
     assert len(os.listdir(r["dest"])) == 6
 
@@ -151,3 +153,16 @@ def test_probe_and_convert_via_backend(be, media_dir, tmp_path, qapp):
     res = json.loads(done[0])
     assert res[0]["dst"] and not res[0]["error"]
     assert be.db.query("SELECT status FROM conversions")[0][0] == "done"
+
+
+def test_backend_blocks_duplicates(be, qapp, tmp_path):
+    b = be
+    items = [{"url": "https://www.youtube.com/watch?v=aaaaaaaaaaa", "video_id": "aaaaaaaaaaa", "title": "Song One", "duration": 100},
+             {"url": "https://www.youtube.com/watch?v=bbbbbbbbbbb", "video_id": "bbbbbbbbbbb", "title": "Song One (Lyrics)", "duration": 101}]
+    r = json.loads(b.enqueue(json.dumps({"spec": {"kind": "audio", "audio_format": "mp3"}, "items": items, "folder": {"base": str(tmp_path)}, "playlist": {}})))
+    assert r["added"] == 1 and len(r["blocked"]) == 1
+    pump(qapp, 1.2)
+    r2 = json.loads(b.enqueue(json.dumps({"spec": {"kind": "audio", "audio_format": "mp3"}, "items": items[:1], "folder": {"base": str(tmp_path)}, "playlist": {}})))
+    assert r2["added"] == 0
+    r3 = json.loads(b.enqueue(json.dumps({"spec": {"kind": "audio", "audio_format": "mp3"}, "items": items[1:], "folder": {"base": str(tmp_path)}, "playlist": {}, "allow_duplicates": True})))
+    assert r3["added"] == 1

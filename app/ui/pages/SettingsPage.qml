@@ -36,6 +36,8 @@ Item {
         { name: "Audio & Video", items: [
             { key: "default_container", label: "Default video format", type: "combo", opts: ["mp4", "mkv", "webm", "mov", "original"] },
             { key: "default_audio_format", label: "Default audio format", type: "combo", opts: ["mp3", "m4a", "aac", "wav", "flac", "opus", "ogg", "original"] } ] },
+        { name: "Duplicates", items: [
+            { key: "block_duplicates", label: "Block duplicate songs/videos (same video, or same title and length)", type: "bool" } ] },
         { name: "Playlist", items: [
             { key: "playlist_folder", label: "Create a folder named after the playlist", type: "bool" } ] },
         { name: "Notifications", items: [

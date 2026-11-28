@@ -12,3 +12,4 @@ dependencies/_*.zip
 *.log
 .env
 *.egg-info/
+relative/

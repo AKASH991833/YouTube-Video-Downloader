@@ -31,13 +31,14 @@ Flickable {
         if (multi.count > 1) {
             for (var i = 0; i < multi.count; i++) { var m = multi.model[i]; items.push({ url: m.url, video_id: m.video_id, title: m.video_id || m.url, channel: "", thumbnail: "" }) }
         } else if (info.id) {
-            items.push({ url: info.url, video_id: info.id, title: info.title, channel: info.channel, thumbnail: info.thumbnail || "" })
+            items.push({ url: info.url, video_id: info.id, title: info.title, channel: info.channel, thumbnail: info.thumbnail || "", duration: info.duration || 0 })
         }
         if (items.length === 0) { toast("warning", "Analyze a link first."); return }
         var r = JSON.parse(backend.enqueue(JSON.stringify({ spec: fp.spec(), naming: fp.naming(), folder: fp.folder(), items: items, playlist: {},
                            schedule: sched.text.trim() })))
         if (r.error) { toast("error", r.error); return }
-        toast(r.duplicates ? "warning" : "success", r.added + " added" + (r.duplicates ? ", " + r.duplicates + " already queued" : ""))
+        var nb = r.blocked ? r.blocked.length : 0
+        toast(r.duplicates || nb ? "warning" : "success", r.added + " added" + (r.duplicates ? ", " + r.duplicates + " already queued" : "") + (nb ? ", " + nb + " duplicate blocked: " + r.blocked[0].title : ""))
         if (r.warnings && r.warnings.length) toast("warning", r.warnings[0])
     }
     Connections {

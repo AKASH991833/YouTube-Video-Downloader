@@ -10,6 +10,7 @@ from PySide6.QtCore import Property, QObject, QTimer, QUrl, Signal, Slot
 from PySide6.QtGui import QDesktopServices, QGuiApplication
 
 from .. import __version__
+from ..core import duplicate_detector as dd
 from ..core import filename_manager as fm
 from ..core import format_selector as fs
 from ..core import media_converter as mc
@@ -446,7 +447,18 @@ class Backend(QObject):
         added = dups = 0
         warnings = list(rep.warnings)
         ext = spec.container if spec.kind == "video" else spec.audio_format
+        blocked: list[dict] = []
+        block_dups = self.settings.get_bool("block_duplicates") and not p.get("allow_duplicates")
+        hist_rows = [dict(r) for r in self.history.recent_for_duplicates()] if block_dups else []
+        queued_rows = [dict(r) for r in self.tasks.active_rows()] if block_dups else []
+        batch_seen: dict = {}
+        kind_name = spec.kind
         for it, info, ser in zip(items, infos, serials):
+            if block_dups:
+                dup = dd.find_duplicate(it, history_rows=hist_rows, queued_rows=queued_rows, batch_seen=batch_seen, kind=kind_name)
+                if dup:
+                    blocked.append({"title": it.get("title", ""), "reason": dup.reason, "match": dup.detail})
+                    continue
             stem = fm.build_name(info, ser, naming)
             full = fm.unique_path(dest, stem, "" if ext == "original" else ext, taken)
             stem_final = os.path.splitext(os.path.basename(full))[0] if ext != "original" else os.path.basename(full)
@@ -463,14 +475,14 @@ class Backend(QObject):
             self.playlists.save(pl["id"], pl.get("title", ""), self._pl_meta.get("url", ""), ids)
         self.queue.kick()
         self._refresh_tasks()
-        return json.dumps({"added": added, "duplicates": dups, "error": "", "warnings": warnings, "dest": dest})
+        return json.dumps({"added": added, "duplicates": dups, "blocked": blocked, "error": "", "warnings": warnings, "dest": dest})
 
     @Slot(result=str)
     def selectedPlaylistItems(self) -> str:
         if not self._selection:
             return "[]"
         return json.dumps([{"url": f"https://www.youtube.com/watch?v={e.video_id}", "video_id": e.video_id, "title": e.title,
-                            "channel": e.channel, "thumbnail": e.thumbnail, "index": e.index}
+                            "channel": e.channel, "thumbnail": e.thumbnail, "index": e.index, "duration": e.duration or 0}
                            for e in self._selection.selected() if e.available and e.video_id])
 
     @Slot(int, str)

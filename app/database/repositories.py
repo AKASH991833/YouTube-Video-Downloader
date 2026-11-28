@@ -27,6 +27,7 @@ DEFAULT_SETTINGS = {
     "retry_limit": "5",
     "clipboard_monitor": "false",
     "notifications": "true",
+    "block_duplicates": "true",
     "auto_update_engine": "false",
     "quality_fallback": "next_lower",
     "post_action": "none",
@@ -91,6 +92,10 @@ class Settings:
 class Tasks:
     def __init__(self, db: Database):
         self.db = db
+
+    def active_rows(self):
+        q = ",".join("?" * len(ACTIVE))
+        return self.db.query(f"SELECT video_id,title FROM tasks WHERE status IN ({q})", ACTIVE)
 
     def add(self, *, url: str, dest_dir: str, spec: dict, video_id: str | None = None, title: str = "",
             channel: str = "", thumbnail: str = "", playlist_id: str | None = None, playlist_title: str = "",
@@ -171,6 +176,9 @@ class History:
 
     def downloaded_ids(self) -> set[str]:
         return {r[0] for r in self.db.query("SELECT DISTINCT video_id FROM history WHERE video_id IS NOT NULL AND video_id<>''")}
+
+    def recent_for_duplicates(self, limit: int = 20000):
+        return self.db.query("SELECT video_id,title,file_path,kind,duration FROM history ORDER BY id DESC LIMIT ?", (limit,))
 
     def find_by_video(self, video_id: str):
         return self.db.query("SELECT * FROM history WHERE video_id=? ORDER BY completed_at DESC", (video_id,))

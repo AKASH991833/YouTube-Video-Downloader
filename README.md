@@ -12,7 +12,7 @@ A free, open-source Windows desktop app (Python, PySide6/QML, yt-dlp, FFmpeg) fo
 - Queue with concurrency limit, pause, resume, cancel, retry with backoff, crash recovery
 - Subtitles, thumbnail and metadata embedding (ID3 tags and cover art)
 - Built-in converter with ffprobe validation and batch mode
-- Library and history (SQLite), duplicate detection, search
+- Library and history (SQLite), duplicate song blocking (same video, or same title and length; also within a playlist batch and already-queued items; deleted files may be re-downloaded; setting "Block duplicate songs/videos" can be turned off), search
 - Clipboard URL detection, scheduler, tray, notifications
 - Diagnostics page, dependency checks, update check with checksum verification
 - English and Hindi UI

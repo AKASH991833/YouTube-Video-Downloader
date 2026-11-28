@@ -212,7 +212,14 @@ class QueueService:
             size = os.path.getsize(path) if path and os.path.exists(path) else None
             self.tasks.update(task_id, status="completed", progress=100.0, output_path=path, speed=None, eta=None,
                               downloaded_bytes=size or t["downloaded_bytes"], total_bytes=size or t["total_bytes"])
-            self.history.add(task_id=task_id, video_id=t["video_id"], url=t["url"], title=t["title"], channel=t["channel"],
+            dur = None
+            try:
+                from ..core import media_converter as _mc
+                if path and os.path.exists(path):
+                    dur = int(round(_mc.probe(path).get("duration") or 0)) or None
+            except Exception:  # noqa: BLE001 - duration is optional metadata
+                dur = None
+            self.history.add(duration=dur, task_id=task_id, video_id=t["video_id"], url=t["url"], title=t["title"], channel=t["channel"],
                              kind=spec.kind, format=spec.container if spec.kind == "video" else spec.audio_format,
                              quality=(f"{spec.height}p" if spec.height else "best") if spec.kind == "video" else spec.bitrate,
                              size_bytes=size, file_path=path, thumbnail=t["thumbnail"], playlist_id=t["playlist_id"],

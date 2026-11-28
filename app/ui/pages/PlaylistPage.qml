@@ -117,7 +117,7 @@ Item {
                         var items = JSON.parse(backend.selectedPlaylistItems())
                         var r = JSON.parse(backend.enqueue(JSON.stringify({ spec: fp.spec(), naming: fp.naming(), folder: fp.folder(), items: items, playlist: { id: backend.playlistId(), title: sum.title } })))
                         if (r.error) pg.toast("error", r.error)
-                        else pg.toast("success", r.added + " added to the queue" + (r.duplicates ? ", " + r.duplicates + " already there" : ""))
+                        else pg.toast(r.blocked && r.blocked.length ? "warning" : "success", r.added + " added to the queue" + (r.duplicates ? ", " + r.duplicates + " already there" : "") + (r.blocked && r.blocked.length ? ", " + r.blocked.length + " duplicate songs blocked" : ""))
                     } }
             }
         }
