@@ -1,0 +1,12 @@
+{
+  "app.title": "YouTube Video Downloader Pro",
+  "nav.home": "Home", "nav.new": "New Download", "nav.playlist": "Playlist Manager", "nav.active": "Active Downloads",
+  "nav.queue": "Download Queue", "nav.completed": "Completed", "nav.failed": "Failed", "nav.library": "Media Library",
+  "nav.converter": "Media Converter", "nav.history": "History", "nav.settings": "Settings", "nav.updates": "Updates",
+  "nav.diagnostics": "Diagnostics", "nav.about": "About & Help",
+  "btn.analyze": "Analyze", "btn.paste": "Paste", "btn.clear": "Clear", "btn.download": "Download", "btn.add_queue": "Add to queue",
+  "btn.browse": "Browse", "btn.open_folder": "Open folder", "btn.open_file": "Open file", "btn.retry": "Retry",
+  "btn.pause": "Pause", "btn.resume": "Resume", "btn.cancel": "Cancel", "btn.remove": "Remove",
+  "msg.paste_hint": "Paste a YouTube video or playlist link",
+  "msg.only_authorized": "Download only content you own or have permission to download."
+}

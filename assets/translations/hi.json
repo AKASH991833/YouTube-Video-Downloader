@@ -1,0 +1,12 @@
+{
+  "app.title": "यूट्यूब वीडियो डाउनलोडर प्रो",
+  "nav.home": "होम", "nav.new": "नया डाउनलोड", "nav.playlist": "प्लेलिस्ट मैनेजर", "nav.active": "चालू डाउनलोड",
+  "nav.queue": "डाउनलोड कतार", "nav.completed": "पूरे हुए", "nav.failed": "असफल", "nav.library": "मीडिया लाइब्रेरी",
+  "nav.converter": "मीडिया कन्वर्टर", "nav.history": "इतिहास", "nav.settings": "सेटिंग्स", "nav.updates": "अपडेट",
+  "nav.diagnostics": "डायग्नोस्टिक्स", "nav.about": "जानकारी और मदद",
+  "btn.analyze": "जाँचें", "btn.paste": "पेस्ट", "btn.clear": "साफ़ करें", "btn.download": "डाउनलोड", "btn.add_queue": "कतार में जोड़ें",
+  "btn.browse": "चुनें", "btn.open_folder": "फ़ोल्डर खोलें", "btn.open_file": "फ़ाइल खोलें", "btn.retry": "फिर कोशिश",
+  "btn.pause": "रोकें", "btn.resume": "जारी रखें", "btn.cancel": "रद्द करें", "btn.remove": "हटाएँ",
+  "msg.paste_hint": "यूट्यूब वीडियो या प्लेलिस्ट का लिंक पेस्ट करें",
+  "msg.only_authorized": "सिर्फ़ वही कंटेंट डाउनलोड करें जिसके आप मालिक हैं या जिसकी आपको अनुमति है।"
+}
