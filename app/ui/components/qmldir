@@ -1,0 +1,13 @@
+singleton Theme 1.0 Theme.qml
+Card 1.0 Card.qml
+Btn 1.0 Btn.qml
+Chip 1.0 Chip.qml
+Field 1.0 Field.qml
+TaskRow 1.0 TaskRow.qml
+Toast 1.0 Toast.qml
+PageHeader 1.0 PageHeader.qml
+Stat 1.0 Stat.qml
+Empty 1.0 Empty.qml
+FormatPanel 1.0 FormatPanel.qml
+FolderDialogShim 1.0 FolderDialogShim.qml
+FileDialogShim 1.0 FileDialogShim.qml
