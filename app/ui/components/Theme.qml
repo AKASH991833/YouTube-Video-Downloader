@@ -3,11 +3,11 @@ import QtQuick
 
 QtObject {
     property bool dark: true
-    readonly property color bg: dark ? "#0b1020" : "#f3f5fb"
-    readonly property color sidebar: dark ? "#0f1630" : "#ffffff"
-    readonly property color card: dark ? "#151d3b" : "#ffffff"
-    readonly property color cardAlt: dark ? "#1b2549" : "#eef1fa"
-    readonly property color border: dark ? "#263261" : "#d9deef"
+    readonly property color bg: dark ? "#0a0d24" : "#dfe6ff"
+    readonly property color sidebar: dark ? Qt.rgba(1,1,1,0.06) : Qt.rgba(1,1,1,0.45)
+    readonly property color card: dark ? Qt.rgba(1,1,1,0.09) : Qt.rgba(1,1,1,0.55)
+    readonly property color cardAlt: dark ? Qt.rgba(1,1,1,0.15) : Qt.rgba(1,1,1,0.7)
+    readonly property color border: dark ? Qt.rgba(1,1,1,0.20) : Qt.rgba(1,1,1,0.85)
     readonly property color text: dark ? "#eef1ff" : "#141a33"
     readonly property color muted: dark ? "#9aa5d1" : "#56608a"
     readonly property color accent: "#5b8cff"
@@ -16,7 +16,7 @@ QtObject {
     readonly property color success: "#34c38f"
     readonly property color warning: "#f1b44c"
     readonly property color error: "#f46a6a"
-    readonly property int radius: 14
+    readonly property int radius: 18
     readonly property int pad: 16
     readonly property string font: "Segoe UI"
     function fmtBytes(b) {

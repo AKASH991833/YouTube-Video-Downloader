@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
+import QtQuick.Shapes
 import "components"
 import "pages"
 
@@ -46,6 +47,32 @@ ApplicationWindow {
         function onToast(k, m) { win.toastMsg(k, m) }
         function onClipboardUrl(u) { clipBar.url = u; clipBar.visible = true }
         function onAllDone() { win.toastMsg("success", "All downloads finished"); } 
+    }
+
+    // Glass backdrop: soft gradient plus coloured glow orbs; translucent cards sit on top
+    Rectangle {
+        anchors.fill: parent; z: -10
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: Theme.dark ? "#0b1030" : "#e4e9ff" }
+            GradientStop { position: 0.5; color: Theme.dark ? "#1a1146" : "#efe4ff" }
+            GradientStop { position: 1.0; color: Theme.dark ? "#06222e" : "#dff4ff" }
+        }
+        Shape { id: orb0; x: parent.width * 0.5; y: -parent.height * 0.3; width: parent.height * 1.3; height: width; preferredRendererType: Shape.CurveRenderer
+            ShapePath { strokeColor: "transparent"
+                fillGradient: RadialGradient { centerX: orb0.width / 2; centerY: orb0.width / 2; centerRadius: orb0.width / 2; focalX: centerX; focalY: centerY
+                    GradientStop { position: 0; color: Qt.rgba(0.55,0.36,0.96,0.75 * (Theme.dark ? 1 : 0.8)) } GradientStop { position: 1; color: Qt.rgba(0.55,0.36,0.96,0) } }
+                PathRectangle { x: 0; y: 0; width: orb0.width; height: orb0.height } } }
+        Shape { id: orb1; x: -parent.width * 0.15; y: parent.height * 0.35; width: parent.height * 1.1; height: width; preferredRendererType: Shape.CurveRenderer
+            ShapePath { strokeColor: "transparent"
+                fillGradient: RadialGradient { centerX: orb1.width / 2; centerY: orb1.width / 2; centerRadius: orb1.width / 2; focalX: centerX; focalY: centerY
+                    GradientStop { position: 0; color: Qt.rgba(0.13,0.83,0.93,0.55 * (Theme.dark ? 1 : 0.8)) } GradientStop { position: 1; color: Qt.rgba(0.13,0.83,0.93,0) } }
+                PathRectangle { x: 0; y: 0; width: orb1.width; height: orb1.height } } }
+        Shape { id: orb2; x: parent.width * 0.3; y: parent.height * 0.5; width: parent.height * 0.9; height: width; preferredRendererType: Shape.CurveRenderer
+            ShapePath { strokeColor: "transparent"
+                fillGradient: RadialGradient { centerX: orb2.width / 2; centerY: orb2.width / 2; centerRadius: orb2.width / 2; focalX: centerX; focalY: centerY
+                    GradientStop { position: 0; color: Qt.rgba(0.96,0.45,0.71,0.45 * (Theme.dark ? 1 : 0.8)) } GradientStop { position: 1; color: Qt.rgba(0.96,0.45,0.71,0) } }
+                PathRectangle { x: 0; y: 0; width: orb2.width; height: orb2.height } } }
+        Rectangle { anchors.fill: parent; color: Theme.dark ? Qt.rgba(0.04, 0.05, 0.14, 0.35) : Qt.rgba(1, 1, 1, 0.15) }
     }
 
     RowLayout {
