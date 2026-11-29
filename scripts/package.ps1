@@ -1,6 +1,7 @@
 # Create Setup.exe (Inno Setup), portable ZIP and SHA256SUMS.txt from dist\YouTube-Video-Downloader-Pro
 param([string]$Version = "0.1.0")
 $ErrorActionPreference = "Stop"
+$Version = $Version -replace "^v",""
 $app = "dist\YouTube-Video-Downloader-Pro"
 if (-not (Test-Path "$app\YouTube-Video-Downloader-Pro.exe")) { throw "Run scripts\build.ps1 first" }
 New-Item -ItemType Directory -Force -Path release | Out-Null

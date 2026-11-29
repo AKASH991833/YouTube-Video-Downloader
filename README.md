@@ -27,7 +27,9 @@ Rendered from the real QML UI (offscreen, Linux) at build time.
 | ![](docs/screenshots/library.png) | ![](docs/screenshots/converter.png) | ![](docs/screenshots/settings.png) |
 
 ## Install
-Download from Releases: `YouTube-Video-Downloader-Pro-Setup.exe` (per-user, no admin) or `YouTube-Video-Downloader-Pro-Portable.zip`. Check the file against `SHA256SUMS.txt`. The installer is **not code-signed**, so Windows SmartScreen may warn.
+Direct download: [Setup.exe](https://github.com/AKASH991833/YouTube-Video-Downloader/releases/latest/download/YouTube-Video-Downloader-Pro-Setup.exe) · [Portable ZIP](https://github.com/AKASH991833/YouTube-Video-Downloader/releases/latest/download/YouTube-Video-Downloader-Pro-Portable.zip) · [SHA256SUMS.txt](https://github.com/AKASH991833/YouTube-Video-Downloader/releases/latest/download/SHA256SUMS.txt)
+
+Or see Releases: `YouTube-Video-Downloader-Pro-Setup.exe` (per-user, no admin) or `YouTube-Video-Downloader-Pro-Portable.zip`. Check the file against `SHA256SUMS.txt`. The installer is **not code-signed**, so Windows SmartScreen may warn.
 
 ## Develop
 ```
