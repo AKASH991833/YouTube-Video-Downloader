@@ -56,6 +56,8 @@ def test_check_destination_creates_and_rejects(tmp_path):
 
 
 def test_check_destination_no_permission(tmp_path):
+    if not hasattr(os, "geteuid"):
+        pytest.skip("POSIX permission semantics only")
     if os.geteuid() == 0:
         pytest.skip("root ignores permissions")
     ro = tmp_path / "ro"

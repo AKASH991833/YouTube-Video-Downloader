@@ -27,7 +27,7 @@ class ToolStatus:
 
 def _run_version(cmd: list[str]) -> str:
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=15, creationflags=CREATE_NO_WINDOW)
+        r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15, creationflags=CREATE_NO_WINDOW)
         return (r.stdout or r.stderr).splitlines()[0] if (r.stdout or r.stderr) else ""
     except Exception:  # noqa: BLE001
         return ""

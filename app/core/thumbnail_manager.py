@@ -49,7 +49,7 @@ def to_jpeg(src: str, dst: str, ffmpeg_dir: str | None = None) -> str:
     if not ff:
         raise RuntimeError("ffmpeg not found")
     r = subprocess.run([ff, "-hide_banner", "-nostdin", "-y", "-i", src, "-frames:v", "1", "-q:v", "2", dst],
-                       capture_output=True, text=True, timeout=60, creationflags=CREATE_NO_WINDOW)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, creationflags=CREATE_NO_WINDOW)
     if r.returncode != 0:
         raise RuntimeError(r.stderr.strip().splitlines()[-1] if r.stderr.strip() else "thumbnail conversion failed")
     return dst

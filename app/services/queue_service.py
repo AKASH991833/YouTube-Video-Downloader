@@ -56,8 +56,9 @@ class QueueService:
                 c.pause()  # leaves partial files so a restart resumes
         self._wake.set()
         for t in list(self._threads.values()):
-            t.join(timeout=wait)
-        if self._sched:
+            if t.ident is not None:
+                t.join(timeout=wait)
+        if self._sched and self._sched.ident is not None:
             self._sched.join(timeout=wait)
 
     def kick(self):

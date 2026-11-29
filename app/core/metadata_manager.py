@@ -44,7 +44,7 @@ def write_tags_ffmpeg(path: str, tags: dict, cover: str | None = None, ffmpeg_di
         if v:
             cmd += ["-metadata", f"{k}={v}"]
     cmd += [tmp]
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=300, creationflags=CREATE_NO_WINDOW)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300, creationflags=CREATE_NO_WINDOW)
     if r.returncode != 0:
         if os.path.exists(tmp):
             os.remove(tmp)

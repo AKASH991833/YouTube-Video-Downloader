@@ -163,7 +163,7 @@ def test_queue_runs_and_records_history(db, tmp_path):
         assert wait_for(lambda: q.tasks.get(tid)["status"] == "completed")
         row = q.tasks.get(tid)
         assert row["output_path"].endswith("T.mp4") and row["progress"] == 100
-        assert q.history.find_by_video("aaaaaaaaaaa")
+        assert wait_for(lambda: q.history.find_by_video("aaaaaaaaaaa"))
     finally:
         q.stop()
 

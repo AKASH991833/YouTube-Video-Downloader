@@ -38,7 +38,7 @@ def probe(path: str, ffmpeg_dir: str | None = None) -> dict:
     if not ffprobe:
         raise ConversionError("ffprobe not found")
     r = subprocess.run([ffprobe, "-v", "error", "-print_format", "json", "-show_format", "-show_streams", path],
-                       capture_output=True, text=True, timeout=60, creationflags=CREATE_NO_WINDOW)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60, creationflags=CREATE_NO_WINDOW)
     if r.returncode != 0:
         raise ConversionError(r.stderr.strip() or "ffprobe failed")
     data = json.loads(r.stdout or "{}")
@@ -178,7 +178,7 @@ def convert(src: str, o: ConvertOptions, ffmpeg_dir: str | None = None, timeout:
     dst = unique_path(out_dir, stem, tgt)
     tmp = dst + ".tmp." + tgt
     cmd = build_command(ffmpeg, src, tmp, o, info)
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, creationflags=CREATE_NO_WINDOW)
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout, creationflags=CREATE_NO_WINDOW)
     if r.returncode != 0:
         if os.path.exists(tmp):
             os.remove(tmp)
